@@ -1,8 +1,13 @@
+import { useContext } from "react";
+import { CounterContext } from "../context/counterContext";
+
 // Component GreatGrandChild
-function GreatGrandChild(props) {
+function GreatGrandChild() {
+  const { count } = useContext(CounterContext);
+
   return (
     <div className="p-10 bg-amber-200">
-      <p>Nilai count di GreatGrandChild dari GrandChild: {props.count}</p>
+      <p>Nilai count di GreatGrandChild dari Parent: {count}</p>
     </div>
   );
 }

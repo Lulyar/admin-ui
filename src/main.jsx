@@ -3,9 +3,12 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 // import App from "./App.jsx";
 import Parent from "./latihan/Parent.jsx";
+import { CounterContextProvider } from "./context/counterContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <Parent />
+    <CounterContextProvider>
+      <Parent />
+    </CounterContextProvider>
   </StrictMode>
 );
