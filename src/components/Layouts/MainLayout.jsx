@@ -60,11 +60,9 @@ function MainLayout(props) {
               </NavLink>
             ))}
           </nav>
-        </div>
-        <div>
-          <div>
+          <div className="mt-6 px-4 mb-6">
             Themes
-            <div className="flex flex-col sm:flex-row gap-2 items-center">
+            <div className="flex flex-col sm:flex-row gap-2 items-center mt-2">
               {themes.map((t) => (
                 <div
                   key={t.name}
@@ -74,6 +72,8 @@ function MainLayout(props) {
               ))}
             </div>
           </div>
+        </div>
+        <div>
           <NavLink to="/login">
             <div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
               <div className="mx-auto sm:mx-0 text-primary">
