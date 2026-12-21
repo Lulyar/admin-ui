@@ -1,24 +1,38 @@
-import React from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import LabeledInput from "../Elements/LabeledInput";
 import CheckBox from "../Elements/CheckBox";
 import Button from "../Elements/Button";
 
-function FormSignIn() {
+function FormSignIn({ onSubmit }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(email, password);
+  };
+
   return (
     <div className="mt-6">
-      <form action="">
+      <form onSubmit={handleSubmit}>
         <LabeledInput
           label="Email address"
+          id="email"
           type="email"
           placeholder="hello@example.com"
           name="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
         />
         <LabeledInput
           label="Password"
+          id="password"
           type="password"
           placeholder="************"
           name="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
         <CheckBox label="Keep me signed in" name="status" />
         <Button>Login</Button>
