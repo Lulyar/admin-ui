@@ -1,42 +1,95 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import LabeledInput from "../Elements/LabeledInput";
 import CheckBox from "../Elements/CheckBox";
 import Button from "../Elements/Button";
+import { Formik, Form, Field, ErrorMessage } from "formik";
+import * as Yup from "yup";
+
+const SignInSchema = Yup.object().shape({
+  email: Yup.string().email("Email tidak valid").required("Email wajib diisi"),
+  password: Yup.string().required("Password wajib diisi"),
+});
 
 function FormSignIn({ onSubmit }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSubmit(email, password);
-  };
-
   return (
     <div className="mt-6">
-      <form onSubmit={handleSubmit}>
-        <LabeledInput
-          label="Email address"
-          id="email"
-          type="email"
-          placeholder="hello@example.com"
-          name="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <LabeledInput
-          label="Password"
-          id="password"
-          type="password"
-          placeholder="************"
-          name="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <CheckBox label="Keep me signed in" name="status" />
-        <Button>Login</Button>
-      </form>
+      <Formik
+        initialValues={{
+          email: "",
+          password: "",
+          status: false,
+        }}
+        validationSchema={SignInSchema}
+        onSubmit={async (values, { setSubmitting }) => {
+          try {
+            await onSubmit(values.email, values.password);
+          } finally {
+            setSubmitting(false);
+          }
+        }}
+      >
+        {({ isSubmitting }) => (
+          <Form>
+            {/* EMAIL */}
+            <div className="mb-6">
+              <Field name="email">
+                {({ field }) => (
+                  <LabeledInput
+                    {...field}
+                    id="email"
+                    type="email"
+                    label="Email Address"
+                    placeholder="hello@example.com"
+                  />
+                )}
+              </Field>
+              <ErrorMessage
+                name="email"
+                component="p"
+                className="text-red-500 text-xs mt-1"
+              />
+            </div>
+
+            {/* PASSWORD */}
+            <div className="mb-6">
+              <Field name="password">
+                {({ field }) => (
+                  <LabeledInput
+                    {...field}
+                    id="password"
+                    type="password"
+                    label="Password"
+                    placeholder="●●●●●●●●●●●●●●"
+                  />
+                )}
+              </Field>
+              <ErrorMessage
+                name="password"
+                component="p"
+                className="text-red-500 text-xs mt-1"
+              />
+            </div>
+
+            {/* CHECKBOX */}
+            <div className="mb-3">
+              <Field name="status">
+                {({ field }) => (
+                  <CheckBox
+                    {...field}
+                    id="status"
+                    type="checkbox"
+                    checked={field.value}
+                    label="Keep me signed in"
+                  />
+                )}
+              </Field>
+            </div>
+
+            {/* BUTTON */}
+            <Button>{isSubmitting ? "Loading..." : "Login"}</Button>
+          </Form>
+        )}
+      </Formik>
 
       <div className="my-9 px-7 flex flex-col justify-center items-center text-xs text-gray-03">
         <div className="border border-gray-05 w-full"></div>
